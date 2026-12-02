@@ -1,0 +1,18 @@
+name: keep-awake
+# Calls the AstroDeepam server every 10 minutes so Render's free plan never puts it to sleep.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping server
+        run: |
+          for i in 1 2 3; do
+            curl -fsS -m 90 https://astrodeepam-api.onrender.com/health && exit 0
+            sleep 20
+          done
+          exit 1
